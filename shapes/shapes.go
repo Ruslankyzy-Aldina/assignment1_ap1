@@ -53,12 +53,11 @@ type Triangle struct {
 func (t Triangle) Area() float64 {
 	semiperimeter := t.Perimeter() / 2
 	return math.Sqrt(semiperimeter *
-		(semiperimeter-t.SideA) *
-		(semiperimeter-t.SideB) *
-		(semiperimeter-t.SideC))
+		(semiperimeter - t.SideA) *
+		(semiperimeter - t.SideB) *
+		(semiperimeter - t.SideC))
 }
 
 func (t Triangle) Perimeter() float64 {
 	return t.SideA + t.SideB + t.SideC
 }
-
