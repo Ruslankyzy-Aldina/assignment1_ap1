@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"io"
 	"os"
+	"sort"
 )
 
 type Employee interface {
@@ -58,7 +59,16 @@ func (c *Company) ListEmployeesTo(out io.Writer) {
 		out = os.Stdout
 	}
 
-	for _, employee := range c.Employees {
-		fmt.Fprintln(out, employee.GetDetails())
+	ids := make([]uint64, 0, len(c.Employees))
+	for id := range c.Employees {
+		ids = append(ids, id)
+	}
+
+	sort.Slice(ids, func(i, j int) bool {
+		return ids[i] < ids[j]
+	})
+
+	for _, id := range ids {
+		fmt.Fprintln(out, c.Employees[id].GetDetails())
 	}
 }
