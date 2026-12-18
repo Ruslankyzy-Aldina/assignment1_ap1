@@ -80,3 +80,25 @@ Aldina, SE-2518. Reviewer: Akmaral.
 ### What I changed after the checkpoint
 
 I fixed L4 in library/library.go by adding l.Books[id] = book after setting book.IsBorrowed = true. This saves the updated book back into the map and prevents the same book from being borrowed again. I ran go run . and go vet ./... after the fix, and both worked correctly. I committed the fix after the checkpoint.
+
+## Assignment decisions
+
+### 1. Map and slice
+
+The Library uses a map because every book has a unique ID and the program needs to find books quickly by that ID. The BankAccount uses a slice because transactions must be stored as a chronological list. If the Library used a slice, finding a book would require checking every book. If the BankAccount used a map, it would be less suitable for keeping transaction order.
+
+### 2. Pointer receiver
+
+The methods Deposit and Withdraw in bank/bank.go need pointer receivers because they change the account balance and transaction history. With a value receiver, the method would modify only a copy of BankAccount. I checked this by observing that changes would not remain in the original account.
+
+### 3. Employee interface
+
+Company stores FullTimeEmployee and PartTimeEmployee in one map with type map[uint64]Employee. Both types implement GetDetails(). ListEmployees calls GetDetails() through the Employee interface, so Go automatically uses the correct method for the actual employee type.
+
+### 4. Change request
+
+To list books in the order they were added, I would add a slice containing the book IDs in Library. AddBook would append the new ID to this slice after adding the book to the map. ListAvailableBooks would loop through the slice instead of directly ranging over the map, because map iteration order is not fixed.
+
+### 5. Checkpoint
+
+During the checkpoint, BorrowBook had a bug because it changed only a copy of the book. The line l.Books[id] = book was missing, so the same book could be borrowed again. I added this line after setting IsBorrowed to true and then checked the project with go run . and go vet ./....
