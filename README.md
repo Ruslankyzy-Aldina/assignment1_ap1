@@ -1,22 +1,22 @@
 # Assignment 1 - Go Basics
 
-Проект содержит четыре упражнения по Go: библиотеку, геометрические фигуры, сотрудников компании и банковский счёт.
+This project contains four Go exercises: a library, geometric shapes, company employees, and a bank account.
 
-## Запуск
+## Running the project
 
-Из папки `assignment1` выполните:
+From the `assignment1` folder, run:
 
 ```bash
 go run .
 ```
 
-Для проверки:
+To check the project, run:
 
 ```bash
 go vet ./...
 ```
 
-## Главное меню
+## Main menu
 
 ```text
 1. Library
@@ -26,7 +26,7 @@ go vet ./...
 0. Exit
 ```
 
-## Примеры сессий
+## Example sessions
 
 ### Library
 
